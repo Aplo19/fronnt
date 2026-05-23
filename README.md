@@ -1,76 +1,44 @@
-# Laravel API
+# vue-frontend
 
-API REST para gestion de productos y categorias.
+This template should help get you started developing with Vue 3 in Vite.
 
-## Requisitos
+## Recommended IDE Setup
 
-- PHP 8.2+
-- Composer
-- MySQL
+[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
 
-## Instalacion
+## Recommended Browser Setup
 
-```bash
-composer install
-copy .env.example .env
-php artisan key:generate
-php artisan migrate --seed
-php artisan serve
+- Chromium-based browsers (Chrome, Edge, Brave, etc.):
+  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
+  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
+- Firefox:
+  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
+  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+
+## Customize configuration
+
+See [Vite Configuration Reference](https://vite.dev/config/).
+
+## Project Setup
+
+```sh
+npm install
 ```
 
-## URLs
+### Compile and Hot-Reload for Development
 
-- API base: `http://127.0.0.1:8000/api`
-- Swagger UI: `http://127.0.0.1:8000/api/docs`
-- Swagger JSON: `http://127.0.0.1:8000/api/docs.json`
-- Telescope: `http://127.0.0.1:8000/telescope`
-
-## Endpoints principales
-
-- `GET|POST /api/categories`
-- `GET|PUT|DELETE /api/categories/{id}`
-- `GET|POST /api/products`
-- `GET|PUT|DELETE /api/products/{id}`
-
-## Respuesta estandar
-
-```json
-{
-  "success": true,
-  "message": "Operacion ejecutada correctamente",
-  "data": {}
-}
+```sh
+npm run dev
 ```
 
-```json
-{
-  "success": false,
-  "message": "Los datos enviados no son validos.",
-  "errors": {
-    "name": ["El campo nombre es obligatorio."]
-  }
-}
+### Compile and Minify for Production
+
+```sh
+npm run build
 ```
 
-## Extras implementados
+### Lint with [ESLint](https://eslint.org/)
 
-- Validaciones con `FormRequest`
-- Respuestas JSON uniformes
-- Swagger con `l5-swagger`
-- Observabilidad con `Laravel Telescope`
-- Auditoria con `spatie/laravel-activitylog`
-- Migraciones y seeders incluidos
-
-## Estructura
-
-- `app/Http/Controllers`: controladores CRUD
-- `app/Http/Requests`: validaciones
-- `app/Helpers/ApiResponse.php`: formato uniforme de respuesta
-- `app/OpenApi`: definicion OpenAPI
-- `database/migrations`: esquema y tablas extra
-- `database/seeders`: datos iniciales
-
-## Notas
-
-- La configuracion actual usa MySQL en `.env`.
-- Si cambias credenciales, vuelve a correr `php artisan migrate --seed`.
+```sh
+npm run lint
+```
